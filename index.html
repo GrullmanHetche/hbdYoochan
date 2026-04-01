@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>국가공인 팩트체크 시스템</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            border: 2px solid #00ff00;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 0 15px #00ff00;
+        }
+
+        .scanner-line {
+            width: 100%;
+            height: 2px;
+            background: #00ff00;
+            position: relative;
+            box-shadow: 0 0 10px #00ff00;
+            display: none;
+            animation: scan 2s infinite;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            50% { top: 200px; }
+            100% { top: 0; }
+        }
+
+        button {
+            background: transparent;
+            color: #00ff00;
+            border: 1px solid #00ff00;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #00ff00;
+            color: #000;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            display: none;
+            white-space: pre-wrap;
+        }
+
+        .warning { color: #ff0000; text-shadow: 0 0 5px #ff0000; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>[긴급] 생일 진위여부 판독 시스템</h2>
+    <p>대상자: <strong>오유찬</strong></p>
+    <hr style="border-color: #00ff00">
+    
+    <div id="status">본 시스템은 4월 1일 접수된 '오유찬 생일설'에 대한 진위를 파악합니다. 아래 버튼을 눌러 정밀 분석을 시작하십시오.</div>
+    
+    <div class="scanner-line" id="scanner"></div>
+    
+    <button id="startBtn" onclick="startAnalysis()">지문 인식 및 분석 시작</button>
+    
+    <div id="result"></div>
+</div>
+
+<script>
+    function startAnalysis() {
+        const btn = document.getElementById('startBtn');
+        const status = document.getElementById('status');
+        const scanner = document.getElementById('scanner');
+        const result = document.getElementById('result');
+
+        btn.style.display = 'none';
+        status.innerText = "데이터 분석 중... (정부 DB 대조, 관상 분석, 만우절 확률 계산 중)";
+        scanner.style.display = 'block';
+
+        const logs = [
+            "초단위 생년월일 대조 중...",
+            "주변 지인 신뢰도 필터링 중...",
+            "혈중 만우절 농도 측정 중...",
+            "최종 결과 도출 중..."
+        ];
+
+        let i = 0;
+        const interval = setInterval(() => {
+            if (i < logs.length) {
+                status.innerText = logs[i];
+                i++;
+            } else {
+                clearInterval(interval);
+                showResult();
+            }
+        }, 1500);
+    }
+
+    function showResult() {
+        const scanner = document.getElementById('scanner');
+        const status = document.getElementById('status');
+        const result = document.getElementById('result');
+
+        scanner.style.display = 'none';
+        status.innerText = "--- 분석 완료 ---";
+        
+        result.style.display = 'block';
+        result.innerHTML = `
+            <h1 class="warning">판독 결과: 가짜(FAKE)</h1>
+            <p>분석 내용: 4월 1일에 태어났다는 주장은 통계적으로 99.9% 확률로 '구라'일 가능성이 높음. 특히 피검사자 '오유찬'의 평소 행실을 고려할 때, 이는 고도의 심리전인 것으로 판단됨.</p>
+            <p style="font-size: 0.8rem; opacity: 0.6;">(※ 주의: 본 결과에 이의를 제기해도 소용없음.)</p>
+            <br>
+            <p style="color: #fff;">...사실 진짜 생일이시래요 축하드립니다 🎂</p>
+        `;
+    }
+</script>
+
+</body>
+</html>
